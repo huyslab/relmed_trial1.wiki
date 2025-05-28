@@ -23,3 +23,121 @@ The current approach we're using revolves around issues - pull requests.
     - See below for more
 5. Wait for the automatic release and chill!
 
+# How to take the advantage of semantic release
+
+**Semantic-release analyzes ALL commits since the last release and uses the HIGHEST release type** to determine the version bump.
+
+### Example PR with Multiple Commits
+
+Let's say you have a PR with these commits:
+```bash
+commit 1: "docs: update README file"           # → No release
+commit 2: "fix: correct scoring calculation"    # → Patch (0.3.0 → 0.3.1)  
+commit 3: "feat: add new reversal condition"   # → Minor (0.3.0 → 0.4.0)
+commit 4: "chore: update dependencies"         # → No release
+```
+
+**Result**: Semantic-release will bump the **minor** version (0.3.0 → 0.4.0) because `feat` is the highest release type among all commits.
+
+### Release Type Hierarchy
+
+The hierarchy is: **Breaking Change > Minor > Patch > No Release**
+
+```
+BREAKING CHANGE (feat!) → Major release (1.0.0 → 2.0.0)
+feat                   → Minor release (1.0.0 → 1.1.0)  
+fix, perf             → Patch release (1.0.0 → 1.0.1)
+docs, chore, style    → No release
+```
+
+## Real-World Workflow Example
+
+Here's how the workflow would look:
+
+### 1. **Feature Branch Development**
+```bash
+# On feature branch
+git commit -m "chore: setup new task structure"
+git commit -m "feat: implement new cognitive assessment"  
+git commit -m "fix: correct timing calculation"
+git commit -m "docs: add task documentation"
+```
+
+### 2. **Create Pull Request**
+- PR title: "Add new cognitive assessment task"
+- Contains 4 commits with different types
+
+### 3. **Merge to Main**
+When the PR merges to main, semantic-release:
+- Analyzes all 4 commits since last release
+- Finds: `chore` (no release), `feat` (minor), `fix` (patch), `docs` (no release)
+- **Determines: Minor release** because `feat` is the highest impact
+- Bumps version: `0.3.0` → `0.4.0`
+- Updates `experiment.html` with `version: "0.4.0"`
+
+## Different Scenarios
+
+### Scenario A: Only Fixes
+```bash
+fix: correct response timing
+fix: update scoring algorithm  
+docs: update comments
+```
+**Result**: Patch release (0.3.0 → 0.3.1)
+
+### Scenario B: Breaking Change Present
+```bash
+feat: add new task type
+fix: correct calculation
+feat!: change data structure
+```
+**Result**: Major release (0.3.0 → 1.0.0) - because of `feat!`
+
+### Scenario C: No Release-Worthy Changes
+```bash
+docs: update README
+chore: refactor code structure
+style: fix formatting
+```
+**Result**: No release - version stays 0.3.0
+
+## Commit Message Best Practices for Your Team
+
+To make this work smoothly:
+
+### **Individual Commits Can Be Casual**
+```bash
+# During development, commits can be informal
+git commit -m "wip: working on new task"
+git commit -m "fix bug in scoring"
+git commit -m "add more test cases"
+```
+
+### **Important: PR Merge Commit**
+When you merge the PR, either:
+
+**Option 1: Squash and Merge** (Recommended)
+- Use GitHub's "Squash and merge" 
+- Write one semantic commit message:
+  ```
+  feat: add new cognitive assessment task
+  
+  - Implemented reversal learning condition
+  - Added scoring algorithm
+  - Updated documentation
+  ```
+
+**Option 2: Merge Commit**
+- The merge commit message should be semantic:
+  ```
+  feat: merge cognitive assessment feature (#123)
+  ```
+
+## Summary
+
+- ✅ **Multiple commits = Highest impact wins**
+- ✅ **Order doesn't matter** - semantic-release looks at all commits
+- ✅ **Team-friendly** - individual commits can be informal, just make the PR merge semantic
+- ✅ **Predictable** - you always know what version bump you'll get
+
+This approach works perfectly with branch protection rules and should give us consistent, predictable versioning! 🎯
