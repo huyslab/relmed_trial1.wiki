@@ -1,1 +1,1 @@
-Welcome to the relmed_trial1 wiki!
+Welcome to the RELMED trial 1 wiki!
