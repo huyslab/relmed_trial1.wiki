@@ -14,7 +14,7 @@ This is the page for a series of how-tos, including the encouraged workflow for 
    * When starting to work on the feature branch, a good practice is to rebase on the main branch to keep the feature updated and minimize conflicts.
 
 3. **Commit changes**
-   * Since we're now using semantic release for automatic version bumping, it would be better to use **conventional commits**.
+   * Since we're now using semantic release for automatic version bumping, it would be better to use [**conventional commits**](https://www.conventionalcommits.org/en/v1.0.0/#summary).
    * However, it's fine to write casually as long as the PR merge commit follows the conventional commit style.
    * See below for more
 
