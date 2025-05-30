@@ -1,6 +1,6 @@
 This is the page for a series of how-tos, including the encouraged workflow for making changes, writing commits, etc. Feel free to add more to this page!
 
-# How to make changes
+# How to make changes (in general)
 
 **The current approach we're using revolves around issues and pull requests.**
 
@@ -26,6 +26,12 @@ This is the page for a series of how-tos, including the encouraged workflow for 
    * See below for more
 
 5. **Wait for the automatic release and chill!**
+
+# How to make changes (in real cases)
+
+One thing I realized from taking the approach above was that sometimes a change can be just one line or even one word. Do we really bother to create a branch and PR, and even bump up the version just for that?
+
+I guess the answer is no.
 
 # How to take the advantage of semantic release
 
